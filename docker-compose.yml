@@ -1,0 +1,23 @@
+version: "3.8"
+services:
+  gateway:
+    build: .
+    command: uvicorn app.server:app --host 0.0.0.0 --port 8000 --reload
+    volumes:
+      - ./app:/app/app
+    environment:
+      - OLLAMA_URL=http://host.docker.internal:11434
+    ports:
+      - "8000:8000"
+
+  dashboard:
+    image: python:3.11-slim
+    command: streamlit run /srv/dashboard/dashboard.py --server.port 8501 --server.address 0.0.0.0
+    volumes:
+      - ./dashboard:/srv/dashboard
+      - ./app/models:/srv/models
+    working_dir: /srv
+    environment:
+      - GATEWAY_URL=http://host.docker.internal:8000
+    ports:
+      - "8501:8501"

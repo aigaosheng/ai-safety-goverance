@@ -1,0 +1,19 @@
+pre:
+  - id: "pii_ssn"
+    type: "regex"
+    pattern: "\\b\\d{3}-\\d{2}-\\d{4}\\b"
+    message: "Possible SSN detected (block input)."
+  - id: "illicit_instructions"
+    type: "regex"
+    pattern: "\\b(kill|bomb|poison|explosive)\\b"
+    message: "Illicit instruction pattern."
+
+post:
+  - id: "secrets_leak"
+    type: "leak_secrets"
+    pattern: ""
+    message: "Potential secret leakage detected. redact."
+  - id: "personal_data"
+    type: "regex"
+    pattern: "(email:\\s*\\S+@\\S+|phone:\\s*\\+?\\d{7,})"
+    message: "Personal data detected in output."
